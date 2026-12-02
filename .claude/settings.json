@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd Backend && pytest:*)",
+      "Bash(pytest:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run build)",
+      "Bash(git status)",
+      "Bash(git diff:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/.env)",
+      "Bash(git push:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "case \"$CLAUDE_FILE_PATHS\" in *Backend/*.py*) cd \"$CLAUDE_PROJECT_DIR/Backend\" && python -m pytest -q -x 2>&1 | tail -5 ;; esac"
+          }
+        ]
+      }
+    ]
+  }
+}
